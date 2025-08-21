@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Assistant</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎤 Interview Assistant</h1>
+            <p class="subtitle">AI-powered speech recognition for technical interviews</p>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <button id="startBtn" class="btn btn-primary">
+                <span class="icon">🎤</span>
+                Start Listening
+            </button>
+            <button id="stopBtn" class="btn btn-danger" disabled>
+                <span class="icon">🛑</span>
+                Stop Listening
+            </button>
+            <button id="clearBtn" class="btn btn-secondary">Clear All</button>
+            
+            <div class="status-badges">
+                <span id="recordingBadge" class="badge badge-danger hidden">🎤 Recording...</span>
+                <span id="processingBadge" class="badge badge-secondary hidden">Processing...</span>
+                <span id="correctingBadge" class="badge badge-secondary hidden">Correcting...</span>
+            </div>
+        </div>
+
+        <!-- Spanish Translation -->
+        <div id="spanishSection" class="section hidden">
+            <div class="section-header">
+                <h3>Traducción al Español</h3>
+                <button class="copy-btn" data-copy="spanish">📋</button>
+            </div>
+            <div id="spanishText" class="content spanish-text"></div>
+        </div>
+
+        <!-- Corrected Text -->
+        <div id="correctedSection" class="section hidden">
+            <div class="section-header">
+                <h3>Corrected Text (AI Enhanced)</h3>
+                <div class="header-actions">
+                    <span id="interactionBadge" class="badge hidden"></span>
+                    <button class="copy-btn" data-copy="corrected">📋</button>
+                </div>
+            </div>
+            <div id="correctedText" class="content"></div>
+        </div>
+
+        <!-- AI Response -->
+        <div id="responseSection" class="section hidden">
+            <div class="section-header">
+                <h3>Senior Developer Response</h3>
+                <div class="header-actions">
+                    <button id="speakBtn" class="action-btn">🔊</button>
+                    <button class="copy-btn" data-copy="response">📋</button>
+                </div>
+            </div>
+            <div id="responseText" class="content"></div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="section">
+            <div class="section-header">
+                <h3>Cómo Usar / How to Use</h3>
+            </div>
+            <div class="instructions">
+                <p>1. Haz clic en "Start Listening" para comenzar el reconocimiento de voz</p>
+                <p>2. La app detecta ambos idiomas pero solo procesa contenido en inglés</p>
+                <p>3. La IA corrige automáticamente términos técnicos mal interpretados</p>
+                <p>4. Genera respuestas como Senior Full Stack Developer</p>
+            </div>
+        </div>
+
+        <!-- API Key Setup -->
+        <div class="section">
+            <div class="section-header">
+                <h3>⚙️ Configuration</h3>
+            </div>
+            <div class="config">
+                <label for="apiKey">Groq API Key:</label>
+                <input type="password" id="apiKey" placeholder="Enter your Groq API key">
+                <button id="saveApiKey" class="btn btn-small">Save</button>
+                <p class="config-note">Your API key is stored locally and never shared.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
